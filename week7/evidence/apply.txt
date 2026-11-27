@@ -1,0 +1,212 @@
+== chaos on
+{
+  "lose_responses": 0.3,
+  "errors_503": 0.2
+}
+  (logged in as netops)
+  GET /api/v1/acl/entries: 503: retrying in 1.1s
+Plan: 10 change(s)
+  - create VLAN 30 guests
+  - create VLAN 40 voice
+  - create VLAN 50 mgmt
+  - create VLAN 60 iot-sensors
+  - delete VLAN 99 old-guest
+  - add ACL entry: deny 10.66.30.0/24 -> 10.66.20.0/24 tcp/22 (guests-no-ssh)
+  - add ACL entry: permit 10.66.10.0/24 -> 10.66.20.0/24 tcp/443 (users-to-servers-https)
+  - add ACL entry: permit 10.66.40.0/24 -> 10.66.20.10/32 udp/5060 (voice-to-sip-server)
+  - add ACL entry: deny 10.66.60.0/24 -> 10.66.10.0/24 any (iot-not-to-users)
+  - add ACL entry: permit 10.66.50.0/24 -> 10.66.0.0/16 any (mgmt-reaches-everything)
+  PUT /api/v1/vlans/30: 503: retrying in 1.1s
+  PUT /api/v1/vlans/30: 503: retrying in 2.5s
+  done: create VLAN 30 guests
+  done: create VLAN 40 voice
+  done: create VLAN 50 mgmt
+  done: create VLAN 60 iot-sensors
+  DELETE /api/v1/vlans/99: no response (ConnectionError): retrying in 1.2s
+  done: delete VLAN 99 old-guest
+  done: add ACL entry: deny 10.66.30.0/24 -> 10.66.20.0/24 tcp/22 (guests-no-ssh)
+  POST /api/v1/acl/entries: 503: retrying in 1.3s
+  POST /api/v1/acl/entries: no response (ConnectionError): retrying in 2.0s
+  POST /api/v1/acl/entries: replayed (an earlier attempt was applied; its response was lost)
+  done: add ACL entry: permit 10.66.10.0/24 -> 10.66.20.0/24 tcp/443 (users-to-servers-https)
+  POST /api/v1/acl/entries: no response (ConnectionError): retrying in 1.2s
+  POST /api/v1/acl/entries: replayed (an earlier attempt was applied; its response was lost)
+  done: add ACL entry: permit 10.66.40.0/24 -> 10.66.20.10/32 udp/5060 (voice-to-sip-server)
+  done: add ACL entry: deny 10.66.60.0/24 -> 10.66.10.0/24 any (iot-not-to-users)
+  done: add ACL entry: permit 10.66.50.0/24 -> 10.66.0.0/16 any (mgmt-reaches-everything)
+Check: VLANs match, ACL matches (6 VLANs besides VLAN 1, 5 ACL entries).
+22 requests sent, 16 of them writes (retries included).
+RESULT: the API matches the intent
+== audit
+{
+  "writes": 10,
+  "items": [
+    {
+      "seq": 1,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 voice"
+    },
+    {
+      "seq": 3,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 mgmt"
+    },
+    {
+      "seq": 4,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 iot-sensors"
+    },
+    {
+      "seq": 5,
+      "time": "10:01:52",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "10:01:54",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.66.30.0/24 \u2192 10.66.20.0/24 tcp/22"
+    },
+    {
+      "seq": 7,
+      "time": "10:01:55",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.66.10.0/24 \u2192 10.66.20.0/24 tcp/443"
+    },
+    {
+      "seq": 8,
+      "time": "10:01:57",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.66.40.0/24 \u2192 10.66.20.10/32 udp/5060"
+    },
+    {
+      "seq": 9,
+      "time": "10:01:58",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: deny 10.66.60.0/24 \u2192 10.66.10.0/24 any"
+    },
+    {
+      "seq": 10,
+      "time": "10:01:58",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 5: permit 10.66.50.0/24 \u2192 10.66.0.0/16 any"
+    }
+  ]
+}
+== GET /api/v1/vlans
+  (logged in as netops)
+  GET /api/v1/vlans: 503: retrying in 1.5s
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "default"
+    },
+    {
+      "id": 10,
+      "name": "users"
+    },
+    {
+      "id": 20,
+      "name": "servers"
+    },
+    {
+      "id": 30,
+      "name": "guests"
+    },
+    {
+      "id": 40,
+      "name": "voice"
+    },
+    {
+      "id": 50,
+      "name": "mgmt"
+    },
+    {
+      "id": 60,
+      "name": "iot-sensors"
+    }
+  ],
+  "next": null
+}
+== GET /api/v1/acl/entries
+{
+  "items": [
+    {
+      "id": 1,
+      "action": "deny",
+      "src": "10.66.30.0/24",
+      "dst": "10.66.20.0/24",
+      "protocol": "tcp",
+      "port": 22,
+      "description": "guests-no-ssh"
+    },
+    {
+      "id": 2,
+      "action": "permit",
+      "src": "10.66.10.0/24",
+      "dst": "10.66.20.0/24",
+      "protocol": "tcp",
+      "port": 443,
+      "description": "users-to-servers-https"
+    },
+    {
+      "id": 3,
+      "action": "permit",
+      "src": "10.66.40.0/24",
+      "dst": "10.66.20.10/32",
+      "protocol": "udp",
+      "port": 5060,
+      "description": "voice-to-sip-server"
+    },
+    {
+      "id": 4,
+      "action": "deny",
+      "src": "10.66.60.0/24",
+      "dst": "10.66.10.0/24",
+      "protocol": "any",
+      "port": null,
+      "description": "iot-not-to-users"
+    },
+    {
+      "id": 5,
+      "action": "permit",
+      "src": "10.66.50.0/24",
+      "dst": "10.66.0.0/16",
+      "protocol": "any",
+      "port": null,
+      "description": "mgmt-reaches-everything"
+    }
+  ],
+  "next": null
+}

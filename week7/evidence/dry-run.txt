@@ -1,0 +1,18 @@
+  (logged in as netops)
+Plan: 10 change(s)
+  - create VLAN 30 guests
+  - create VLAN 40 voice
+  - create VLAN 50 mgmt
+  - create VLAN 60 iot-sensors
+  - delete VLAN 99 old-guest
+  - add ACL entry: deny 10.66.30.0/24 -> 10.66.20.0/24 tcp/22 (guests-no-ssh)
+  - add ACL entry: permit 10.66.10.0/24 -> 10.66.20.0/24 tcp/443 (users-to-servers-https)
+  - add ACL entry: permit 10.66.40.0/24 -> 10.66.20.10/32 udp/5060 (voice-to-sip-server)
+  - add ACL entry: deny 10.66.60.0/24 -> 10.66.10.0/24 any (iot-not-to-users)
+  - add ACL entry: permit 10.66.50.0/24 -> 10.66.0.0/16 any (mgmt-reaches-everything)
+Dry run: nothing changed. 3 requests sent, 0 writes.
+== audit after the dry run (no writes)
+{
+  "writes": 0,
+  "items": []
+}

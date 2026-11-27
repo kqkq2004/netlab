@@ -1,0 +1,93 @@
+  (logged in as netops)
+  GET /api/v1/acl/entries: 503: retrying in 1.3s
+Plan: 0 change(s)
+  (nothing to do: the API already matches the intent)
+Check: VLANs match, ACL matches (6 VLANs besides VLAN 1, 5 ACL entries).
+6 requests sent, 0 of them writes (retries included).
+RESULT: the API matches the intent
+== audit (still 10 writes: nothing new)
+{
+  "writes": 10,
+  "items": [
+    {
+      "seq": 1,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 voice"
+    },
+    {
+      "seq": 3,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 mgmt"
+    },
+    {
+      "seq": 4,
+      "time": "10:01:52",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 iot-sensors"
+    },
+    {
+      "seq": 5,
+      "time": "10:01:52",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "10:01:54",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.66.30.0/24 \u2192 10.66.20.0/24 tcp/22"
+    },
+    {
+      "seq": 7,
+      "time": "10:01:55",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.66.10.0/24 \u2192 10.66.20.0/24 tcp/443"
+    },
+    {
+      "seq": 8,
+      "time": "10:01:57",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.66.40.0/24 \u2192 10.66.20.10/32 udp/5060"
+    },
+    {
+      "seq": 9,
+      "time": "10:01:58",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: deny 10.66.60.0/24 \u2192 10.66.10.0/24 any"
+    },
+    {
+      "seq": 10,
+      "time": "10:01:58",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 5: permit 10.66.50.0/24 \u2192 10.66.0.0/16 any"
+    }
+  ]
+}
