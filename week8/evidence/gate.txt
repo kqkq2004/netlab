@@ -1,0 +1,10 @@
+== sync.py on a bad intent, with credentials
+INVALID: tests/bad-vlan-4095.yaml doesn't match wic2005-intent.yang, so nothing was planned or sent.
+libyang err : a VLAN id is from 2 to 4094 (VLAN 1 belongs to the API) (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+== the same, without credentials: it still stops at the model
+INVALID: tests/bad-vlan-4095.yaml doesn't match wic2005-intent.yang, so nothing was planned or sent.
+libyang err : a VLAN id is from 2 to 4094 (VLAN 1 belongs to the API) (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
