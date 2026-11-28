@@ -18,6 +18,11 @@ module wic2005-intent {
      network, on my own block 10.66.0.0/16. Every rule that intent.yaml's comments used to
      state is written here, so an intent that breaks one is rejected before any plan is made.";
 
+  revision 2026-11-29 {
+    description
+      "Revision 2: an optional log flag on ACL entries.";
+  }
+
   revision 2026-11-28 {
     description
       "First version: the rules of Week 7's intent.yaml as a model.";
@@ -161,6 +166,12 @@ module wic2005-intent {
         }
         description
           "Destination port, 1 to 65535, on tcp or udp entries only.";
+      }
+      leaf log {
+        type boolean;
+        default "false";
+        description
+          "Log the traffic this entry matches. Added in revision 2.";
       }
     }
   }

@@ -1,0 +1,5 @@
+== revision 2 against revision 1
+COMPATIBLE
+== scratch copy: log made mandatory (a breaking change)
+scratch/wic2005-intent.yang:170: error: the mandatory node log is illegally added
+FLAGGED: not backward compatible
