@@ -1,0 +1,15 @@
+# only 3 ACL entries: at least 4 are needed
+student_id_last4: "4966"
+
+vlans:
+  - {id: 10, name: users}
+  - {id: 20, name: servers}
+  - {id: 30, name: guests}
+  - {id: 40, name: voice}
+  - {id: 50, name: mgmt}
+  - {id: 60, name: iot-sensors}
+
+acl:
+  - {action: deny, src: 10.66.30.0/24, dst: 10.66.20.0/24, protocol: tcp, port: 22, description: guests-no-ssh}
+  - {action: permit, src: 10.66.10.0/24, dst: 10.66.20.0/24, protocol: tcp, port: 443, description: users-to-servers-https}
+  - {action: deny, src: 10.66.60.0/24, dst: 10.66.10.0/24, protocol: any, description: iot-not-to-users}
