@@ -1,0 +1,14 @@
+1. Prepare
+   sw1: locked, edited, validated
+   sw2: locked, edited, validated
+2. Decide
+   every switch prepared: go ahead
+3. Commit (confirmed, 30 s)
+   sw1: committed — rolls back in 30 s unless confirmed
+   sw2: committed — rolls back in 30 s unless confirmed
+4. Confirm
+   not confirming — waiting 33 s for every switch to roll back by itself…
+
+What the network looks like now:
+  sw1: no VLAN 30
+  sw2: no VLAN 30

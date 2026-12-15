@@ -1,0 +1,12 @@
+1. Prepare
+   sw1: locked, edited, validated
+   sw2: FAILED — data-exists: Node "vlan" to be created already exists.
+2. Decide
+   sw1: changes discarded, unlocked
+   sw2: changes discarded, unlocked
+
+Nothing was committed anywhere.
+
+What the network looks like now:
+  sw1: no VLAN 30
+  sw2: VLAN 30 is legacy-printers

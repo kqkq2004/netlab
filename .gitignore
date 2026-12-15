@@ -1,2 +1,3 @@
 __pycache__/
-devices.json
+devices.json*.log
+__pycache__/
